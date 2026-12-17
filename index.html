@@ -26,7 +26,15 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--tekst);font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
   padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom)) 0}
 main{max-width:560px;margin:0 auto;padding:0 16px}
-header{padding:18px 16px 6px;max-width:560px;margin:0 auto}
+header{padding:18px 16px 6px;max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.kopknop{width:52px;min-height:52px;height:52px;margin:0;padding:0;font-size:24px;background:var(--kaart);color:var(--tekst);border:1px solid var(--rand);border-radius:16px;flex:none}
+label.veld{display:block;font-weight:600;margin:14px 0 6px}
+input[type=password],input[type=text],select{width:100%;min-height:52px;font:inherit;font-size:17px;padding:0 14px;border-radius:14px;border:2px solid var(--rand);background:var(--bg);color:var(--tekst)}
+.coach{white-space:pre-wrap}
+.coach .bron{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--accent);font-weight:700;margin-bottom:6px}
+.melding{font-size:15px;margin:10px 0 0;min-height:22px}
+.melding.ok{color:var(--goed)}
+.melding.nok{color:var(--slecht)}
 h1{font-size:28px;margin:0;letter-spacing:-.3px}
 .sub{color:var(--zacht);margin:2px 0 0}
 h2{font-size:19px;margin:0 0 8px}
@@ -69,8 +77,11 @@ canvas{width:100%;height:auto;border-radius:12px;border:1px solid var(--rand);ma
 </head>
 <body>
 <header>
-  <h1>Handschriftcoach</h1>
-  <p class="sub">Maak je schrift sneller leesbaar voor anderen</p>
+  <div>
+    <h1>Handschriftcoach</h1>
+    <p class="sub">Maak je schrift sneller leesbaar voor anderen</p>
+  </div>
+  <button class="kopknop" id="btnInst" aria-label="Instellingen">⚙︎</button>
 </header>
 <main>
 
@@ -121,6 +132,12 @@ canvas{width:100%;height:auto;border-radius:12px;border:1px solid var(--rand);ma
     <p id="tipOefening"></p>
   </div>
 
+  <div class="kaart tip" id="coachKaart" hidden>
+    <span class="lbl" style="margin:0 0 6px;display:block">Coach</span>
+    <div class="coach" id="coachTekst"></div>
+    <p class="noot" id="coachNoot" style="margin-top:10px"></p>
+  </div>
+
   <div class="kaart">
     <details>
       <summary>Wat de app zag</summary>
@@ -134,6 +151,30 @@ canvas{width:100%;height:auto;border-radius:12px;border:1px solid var(--rand);ma
   </div>
 
   <button id="btnOpnieuw">📷  Nieuwe foto</button>
+</section>
+
+<section id="instellingen" hidden>
+  <div class="kaart">
+    <h2>Instellingen</h2>
+    <label class="veld" for="inpSleutel">API-sleutel van Anthropic (optioneel)</label>
+    <input type="password" id="inpSleutel" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <label class="veld" for="selModel">Model</label>
+    <select id="selModel">
+      <option value="claude-haiku-5-5">Haiku 5.5, goedkoop en snel</option>
+      <option value="claude-sonnet-5-5">Sonnet 5.5, uitgebreider</option>
+    </select>
+    <button id="btnBewaar">Bewaren</button>
+    <button id="btnTest" class="sec">Test verbinding</button>
+    <button id="btnWisSleutel" class="klein">Sleutel verwijderen</button>
+    <p class="melding" id="instMelding"></p>
+  </div>
+  <div class="kaart">
+    <h2>Goed om te weten</h2>
+    <p class="noot">Zonder sleutel krijg je de vaste tips. Met sleutel schrijft een AI-model na elke analyse een uitleg in simpel Nederlands.</p>
+    <p class="noot">Er worden alleen je scores en een paar maten verstuurd, nooit je foto. Het kost een paar cent per sessie. Stel op console.anthropic.com een maandlimiet in.</p>
+    <p class="noot">Je sleutel staat alleen op dit toestel. Iedereen die je ontgrendelde telefoon gebruikt, kan hem dus gebruiken. Een Claude-abonnement is niet hetzelfde als een API-sleutel: die maak je apart aan op console.anthropic.com.</p>
+  </div>
+  <button id="btnInstTerug">Terug</button>
 </section>
 
 <section id="fout" hidden>
@@ -574,7 +615,7 @@ const SLEUTEL = 'hs_sessies_v1';
 const NAMEN = { grondlijn: 'Grondlijn', helling: 'Helling', grootte: 'Lettergrootte', woordafstand: 'Woordafstand', letterafstand: 'Letterafstand' };
 
 function toon(naam) {
-  for (const s of ['start', 'bezig', 'resultaat', 'fout']) $(s).hidden = (s !== naam);
+  for (const s of ['start', 'bezig', 'resultaat', 'instellingen', 'fout']) $(s).hidden = (s !== naam);
   window.scrollTo(0, 0);
 }
 function kleur(s) { return s >= 75 ? 'var(--goed)' : s >= 50 ? 'var(--let)' : 'var(--slecht)'; }
@@ -745,6 +786,136 @@ function toonFout(titel, tekst) {
   toon('fout');
 }
 
+/* ---- coach via Anthropic API (optioneel, eigen sleutel) ---- */
+const K_SLEUTEL = 'hs_api_sleutel', K_MODEL = 'hs_api_model';
+const STANDAARD_MODEL = 'claude-haiku-5-5';
+const COACH_SYSTEEM =
+  'Je bent een vriendelijke handschriftcoach voor een rechtshandige Nederlander die met pen schrijft. ' +
+  'Je krijgt scores (0 tot 100) uit een automatische foto-analyse. Dat is een schatting en kan fouten bevatten. ' +
+  'Schrijf in simpel Nederlands (niveau B1), samen maximaal 110 woorden, zonder opmaaktekens zoals sterretjes of kopjes. ' +
+  'Geef precies drie delen, elk op een eigen regel, met deze beginwoorden: ' +
+  '"Aandachtspunt:" (één punt, kies de zwakste score die ertoe doet), ' +
+  '"Waarom:" (een of twee korte zinnen), ' +
+  '"Oefening:" (één concrete oefening van 2 tot 5 minuten). ' +
+  'Noem in het eerste deel kort één ding dat goed gaat als een score boven 80 ligt of als eerdere scores laten zien dat het beter wordt. ' +
+  'Een score die null is, is niet gemeten: zeg daar niets over. Wees eerlijk en niet overdreven positief. Verzin geen metingen.';
+
+function lees(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+function schrijf(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function rond(v, n) { return v == null || isNaN(v) ? null : Math.round(v * Math.pow(10, n || 0)) / Math.pow(10, n || 0); }
+
+async function roepModel(o) {
+  const ctrl = new AbortController();
+  const to = setTimeout(() => ctrl.abort(), 30000);
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      signal: ctrl.signal,
+      headers: {
+        'content-type': 'application/json',
+        'x-api-key': o.sleutel,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: o.model,
+        max_tokens: o.max,
+        system: o.system,
+        messages: [{ role: 'user', content: o.gebruiker }]
+      })
+    });
+    let data = null;
+    try { data = await r.json(); } catch (e) {}
+    if (!r.ok) {
+      const err = new Error((data && data.error && data.error.message) || ('HTTP ' + r.status));
+      err.status = r.status;
+      throw err;
+    }
+    const t = ((data && data.content) || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+    if (!t) throw new Error('leeg antwoord');
+    return t;
+  } finally { clearTimeout(to); }
+}
+
+function foutTekst(e) {
+  if (e && e.name === 'AbortError') return 'Het duurde te lang. Probeer het later opnieuw.';
+  if (e && (e.status === 401 || e.status === 403)) return 'Je sleutel is niet geldig of heeft geen toegang. Controleer hem in de instellingen.';
+  if (e && e.status === 429) return 'Te veel aanvragen. Probeer het zo opnieuw.';
+  if (e && e.status) return 'Anthropic meldde een probleem (' + e.status + '): ' + String(e.message).slice(0, 160);
+  return 'Er kwam geen verbinding tot stand. Ben je online?';
+}
+
+function coachInvoer(res) {
+  const d = res.details;
+  const eerder = laadSessies().slice(-6, -1).map(x => x.totaal);
+  return JSON.stringify({
+    totaalscore: res.totaal,
+    scores: res.scores,
+    metingen: {
+      aantal_regels: d.regels,
+      helling_graden_positief_is_rechts: rond(d.helling, 0),
+      letterhoogte_mm_geschat: rond(d.mm, 1),
+      woordruimte_in_x_hoogtes: rond(d.woordGat, 2),
+      streekafstand_in_x_hoogtes: rond(d.pitch, 2),
+      regel_wiebel_in_x_hoogtes: rond(d.wobble, 2)
+    },
+    eerdere_totaalscores_oud_naar_nieuw: eerder
+  });
+}
+
+async function vraagCoach(res) {
+  const kaart = $('coachKaart'), tekst = $('coachTekst'), noot = $('coachNoot');
+  const sleutel = lees(K_SLEUTEL);
+  if (!sleutel) { kaart.hidden = true; return; }
+  kaart.hidden = false;
+  tekst.textContent = 'De coach schrijft een uitleg…';
+  noot.textContent = '';
+  try {
+    const t = await roepModel({
+      sleutel, model: lees(K_MODEL) || STANDAARD_MODEL, system: COACH_SYSTEEM, gebruiker: coachInvoer(res), max: 450
+    });
+    tekst.textContent = t;
+    noot.textContent = 'Geschreven door een AI-model op basis van geschatte scores. Zie je het anders? Vertrouw dan op je eigen oordeel.';
+  } catch (e) {
+    tekst.textContent = foutTekst(e) + ' De vaste tip staat hierboven.';
+  }
+}
+
+/* ---- instellingen ---- */
+function melding(tekst, soort) {
+  const m = $('instMelding');
+  m.textContent = tekst;
+  m.className = 'melding ' + (soort || '');
+}
+function openInstellingen() {
+  $('inpSleutel').value = lees(K_SLEUTEL);
+  $('selModel').value = lees(K_MODEL) || STANDAARD_MODEL;
+  melding('');
+  toon('instellingen');
+}
+$('btnInst').onclick = openInstellingen;
+$('btnInstTerug').onclick = () => { toon('start'); toonGeschiedenis(); };
+$('btnBewaar').onclick = () => {
+  const s = $('inpSleutel').value.trim();
+  const ok1 = schrijf(K_SLEUTEL, s), ok2 = schrijf(K_MODEL, $('selModel').value);
+  if (!ok1 || !ok2) return melding('Opslaan lukte niet. Staat privénavigatie aan?', 'nok');
+  melding(s ? 'Bewaard. Bij je volgende analyse schrijft de coach een uitleg.' : 'Bewaard. Zonder sleutel gebruikt de app de vaste tips.', 'ok');
+};
+$('btnWisSleutel').onclick = () => {
+  try { localStorage.removeItem(K_SLEUTEL); } catch (e) {}
+  $('inpSleutel').value = '';
+  melding('Sleutel verwijderd van dit toestel.', 'ok');
+};
+$('btnTest').onclick = async () => {
+  const s = $('inpSleutel').value.trim();
+  if (!s) return melding('Vul eerst je sleutel in.', 'nok');
+  melding('Bezig met testen…');
+  try {
+    await roepModel({ sleutel: s, model: $('selModel').value, system: 'Antwoord met één woord.', gebruiker: 'Zeg: ok', max: 16 });
+    melding('Gelukt. De verbinding werkt. Tik op Bewaren om de sleutel te bewaren.', 'ok');
+  } catch (e) { melding(foutTekst(e), 'nok'); }
+};
+
 /* ---- hoofdstroom ---- */
 async function verwerk(file) {
   toon('bezig');
@@ -763,6 +934,7 @@ async function verwerk(file) {
     bewaarSessie({ t: Date.now(), totaal: res.totaal, scores: res.scores });
     toonResultaat(res);
     toonGeschiedenis();
+    vraagCoach(res);
   } catch (e) {
     toonFout('Dat lukte niet', 'De foto kon niet worden gelezen. Probeer een nieuwe foto of kies een andere uit je bibliotheek.');
   }

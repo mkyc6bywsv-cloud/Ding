@@ -1,5 +1,5 @@
 // Service worker: zorgt dat de app ook zonder internet opent.
-const CACHE = 'handschriftcoach-v1';
+const CACHE = 'handschriftcoach-v2';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html'])));
