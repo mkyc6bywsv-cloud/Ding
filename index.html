@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1f7a78">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Handschrift">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Handschriftcoach</title>
+<style>
+:root{
+  --bg:#f4f6f5; --kaart:#ffffff; --tekst:#1c2a29; --zacht:#5b6b69; --accent:#1f7a78; --accent-tekst:#ffffff;
+  --track:#dde5e3; --rand:#e2e9e7; --goed:#2e9e5b; --let:#e0a030; --slecht:#d2553f;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101716; --kaart:#18221f; --tekst:#e8f0ee; --zacht:#9bb0ac; --accent:#3fb5b0; --accent-tekst:#08201f;
+         --track:#2a3935; --rand:#24322f; --goed:#4cc17f; --let:#e8b24a; --slecht:#ef7a63; }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tekst);font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+  padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom)) 0}
+main{max-width:560px;margin:0 auto;padding:0 16px}
+header{padding:18px 16px 6px;max-width:560px;margin:0 auto}
+h1{font-size:28px;margin:0;letter-spacing:-.3px}
+.sub{color:var(--zacht);margin:2px 0 0}
+h2{font-size:19px;margin:0 0 8px}
+.kaart{background:var(--kaart);border:1px solid var(--rand);border-radius:20px;padding:16px;margin:14px 0}
+button{font:inherit;border:0;border-radius:18px;min-height:60px;width:100%;font-weight:650;font-size:18px;cursor:pointer;
+  background:var(--accent);color:var(--accent-tekst);margin:8px 0}
+button.sec{background:var(--kaart);color:var(--tekst);border:2px solid var(--accent)}
+button.klein{min-height:44px;font-size:15px;width:auto;padding:0 16px;background:transparent;color:var(--zacht);border:1px solid var(--rand);font-weight:500}
+button:active{opacity:.8}
+ul.stappen{margin:8px 0 0;padding-left:20px}
+ul.stappen li{margin:6px 0}
+.demo{display:flex;justify-content:center;margin:6px 0 10px}
+.demo .blad{width:150px;height:110px;border:3px dashed var(--accent);border-radius:8px;position:relative;background:var(--bg)}
+.demo .blad i{position:absolute;left:12px;right:12px;height:3px;border-radius:2px;background:var(--zacht);opacity:.55}
+.demo .blad span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:12px;color:var(--zacht)}
+.ring{--p:0;width:170px;height:170px;border-radius:50%;margin:6px auto 4px;display:grid;place-items:center;
+  background:conic-gradient(var(--kleur,var(--accent)) calc(var(--p)*1%), var(--track) 0)}
+.ring div{width:134px;height:134px;border-radius:50%;background:var(--kaart);display:grid;place-items:center;text-align:center}
+.ring b{font-size:46px;line-height:1;letter-spacing:-1px}
+.ring small{display:block;color:var(--zacht);font-size:13px;margin-top:2px}
+.oordeel{text-align:center;font-weight:650;margin:2px 0 0;font-size:18px}
+.balk{display:grid;grid-template-columns:112px 1fr 34px;gap:10px;align-items:center;margin:11px 0;font-size:15px}
+.balk .sp{height:10px;border-radius:6px;background:var(--track);overflow:hidden}
+.balk .sp i{display:block;height:100%;border-radius:6px}
+.balk b{text-align:right}
+.balk.leeg{opacity:.55}
+.tip h3{margin:0 0 4px;font-size:20px}
+.tip .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--accent);font-weight:700;margin:12px 0 2px}
+.tip p{margin:0}
+.noot{font-size:14px;color:var(--zacht)}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+canvas{width:100%;height:auto;border-radius:12px;border:1px solid var(--rand);margin-top:8px;background:#fff}
+.rij{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--rand);font-size:16px}
+.rij:last-child{border-bottom:0}
+.spin{width:44px;height:44px;border-radius:50%;border:5px solid var(--track);border-top-color:var(--accent);margin:30px auto 12px;animation:d 0.9s linear infinite}
+@keyframes d{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+.midden{text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>Handschriftcoach</h1>
+  <p class="sub">Maak je schrift sneller leesbaar voor anderen</p>
+</header>
+<main>
+
+<section id="start">
+  <div class="kaart">
+    <h2>Zo maak je een goede foto</h2>
+    <div class="demo"><div class="blad"><i style="top:24px"></i><i style="top:44px"></i><i style="top:64px"></i><i style="top:84px"></i><span>papier vult de breedte</span></div></div>
+    <ul class="stappen">
+      <li>Schrijf 3 tot 4 regels in je gewone schrift, met pen op wit papier.</li>
+      <li>Houd je telefoon recht boven het papier. Het papier vult de breedte van de foto.</li>
+      <li>Zorg voor gelijkmatig licht, zonder schaduw van je telefoon of hand.</li>
+    </ul>
+  </div>
+  <button id="btnCamera">📷  Foto maken</button>
+  <button id="btnKies" class="sec">🖼️  Foto kiezen uit je bibliotheek</button>
+  <input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
+  <input type="file" id="fileKies" accept="image/*" hidden>
+
+  <div class="kaart" id="geschKaart" hidden>
+    <h2>Eerdere sessies</h2>
+    <div id="gesch"></div>
+    <button class="klein" id="btnWis">Geschiedenis wissen</button>
+  </div>
+  <p class="noot midden">Alles blijft op je eigen toestel. De foto wordt nergens heen gestuurd.</p>
+</section>
+
+<section id="bezig" hidden>
+  <div class="kaart midden">
+    <div class="spin"></div>
+    <p><b>Bezig met analyseren…</b></p>
+    <p class="noot">Dit duurt een paar seconden.</p>
+  </div>
+</section>
+
+<section id="resultaat" hidden>
+  <div class="kaart">
+    <div class="ring" id="ring"><div><span><b id="totaal">0</b><small>van 100</small></span></div></div>
+    <p class="oordeel" id="oordeel"></p>
+    <div id="balken" style="margin-top:12px"></div>
+  </div>
+
+  <div class="kaart tip">
+    <div class="lbl" style="margin-top:0">Jouw aandachtspunt vandaag</div>
+    <h3 id="tipTitel"></h3>
+    <div class="lbl">Waarom</div>
+    <p id="tipWaarom"></p>
+    <div class="lbl">Oefening</div>
+    <p id="tipOefening"></p>
+  </div>
+
+  <div class="kaart">
+    <details>
+      <summary>Wat de app zag</summary>
+      <p class="noot" id="zagTekst"></p>
+      <canvas id="cMasker"></canvas>
+    </details>
+    <details>
+      <summary>Hoe betrouwbaar is dit?</summary>
+      <p class="noot">Dit is een schatting door een rekenmethode, geen deskundig oordeel. De app kan fouten maken bij gelinieerd of ruitjespapier, schaduw, een scheve foto, of regels die elkaar raken. Vergelijk daarom vooral je eigen scores over meerdere dagen en let minder op één losse uitslag. Bij verbonden schrift is de score voor letterafstand het minst nauwkeurig.</p>
+    </details>
+  </div>
+
+  <button id="btnOpnieuw">📷  Nieuwe foto</button>
+</section>
+
+<section id="fout" hidden>
+  <div class="kaart">
+    <h2 id="foutTitel">Dat lukte niet</h2>
+    <p id="foutTekst"></p>
+  </div>
+  <button id="btnTerug">Opnieuw proberen</button>
+</section>
+
+</main>
+
+<script>
+/* ===== Analyse van handschrift (puur rekenwerk, geen DOM) ===== */
+const HS = (function () {
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function lerp(x, x0, x1, y0, y1) {
+    if (x <= x0) return y0;
+    if (x >= x1) return y1;
+    return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+  }
+  function median(a) {
+    if (!a.length) return NaN;
+    const s = Float64Array.from(a).sort();
+    const m = s.length >> 1;
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+  function quantile(a, q) {
+    if (!a.length) return NaN;
+    const s = Float64Array.from(a).sort();
+    return s[clamp(Math.floor(q * (s.length - 1)), 0, s.length - 1)];
+  }
+  function mean(a) { let t = 0; for (const v of a) t += v; return a.length ? t / a.length : NaN; }
+  function sd(a) {
+    if (a.length < 2) return 0;
+    const m = mean(a); let t = 0;
+    for (const v of a) t += (v - m) * (v - m);
+    return Math.sqrt(t / (a.length - 1));
+  }
+
+  /* 1. Zwart-wit maken met lokaal drempelwaarde (werkt ook bij schaduw) */
+  function binariseer(gray, W, H) {
+    const W1 = W + 1;
+    const ii = new Float64Array(W1 * (H + 1));
+    for (let y = 0; y < H; y++) {
+      let rij = 0;
+      for (let x = 0; x < W; x++) {
+        rij += gray[y * W + x];
+        ii[(y + 1) * W1 + x + 1] = ii[y * W1 + x + 1] + rij;
+      }
+    }
+    const r = Math.max(10, Math.round(W / 24));
+    const mask = new Uint8Array(W * H);
+    const bx = Math.round(W * 0.015), by = Math.round(H * 0.015);
+    for (let y = by; y < H - by; y++) {
+      const y0 = Math.max(0, y - r), y1 = Math.min(H, y + r + 1);
+      for (let x = bx; x < W - bx; x++) {
+        const x0 = Math.max(0, x - r), x1 = Math.min(W, x + r + 1);
+        const som = ii[y1 * W1 + x1] - ii[y0 * W1 + x1] - ii[y1 * W1 + x0] + ii[y0 * W1 + x0];
+        const m = som / ((x1 - x0) * (y1 - y0));
+        const g = gray[y * W + x];
+        if (g < m * 0.85 && m - g > 30) mask[y * W + x] = 1;
+      }
+    }
+    return mask;
+  }
+
+  /* 2. Aaneengesloten inktvlekken (letters of hele woorden bij verbonden schrift) */
+  function componenten(mask, W, H) {
+    const lab = new Uint8Array(W * H);
+    const stack = new Int32Array(W * H);
+    const comps = [];
+    for (let i = 0; i < W * H; i++) {
+      if (!mask[i] || lab[i]) continue;
+      let sp = 0; stack[sp++] = i; lab[i] = 1;
+      let minX = W, maxX = 0, minY = H, maxY = 0, area = 0;
+      while (sp) {
+        const p = stack[--sp];
+        const y = (p / W) | 0, x = p - y * W;
+        area++;
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+        for (let dy = -1; dy <= 1; dy++) {
+          const ny = y + dy; if (ny < 0 || ny >= H) continue;
+          for (let dx = -1; dx <= 1; dx++) {
+            const nx = x + dx; if (nx < 0 || nx >= W) continue;
+            const q = ny * W + nx;
+            if (mask[q] && !lab[q]) { lab[q] = 1; stack[sp++] = q; }
+          }
+        }
+      }
+      comps.push({ minX, maxX, minY, maxY, area });
+    }
+    return comps;
+  }
+
+  /* 3. Scheefheid van de foto (camerahoek) schatten en rechtzetten */
+  function schatScheefheid(mask, W, H) {
+    let n = 0;
+    for (let i = 0; i < mask.length; i++) if (mask[i]) n++;
+    const step = Math.max(1, Math.floor(n / 40000));
+    const xs = [], ys = [];
+    let c = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (mask[y * W + x] && (c++ % step === 0)) { xs.push(x - W / 2); ys.push(y - H / 2); }
+    }
+    const off = W + H;
+    function score(deg) {
+      const a = deg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+      const bins = new Float64Array(off + 4);
+      for (let i = 0; i < xs.length; i++) {
+        const yy = ys[i] * ca - xs[i] * sa;
+        bins[((yy + off) / 2) | 0]++;
+      }
+      let s = 0;
+      for (let i = 0; i < bins.length; i++) s += bins[i] * bins[i];
+      return s;
+    }
+    let best = 0, bs = -1;
+    for (let d = -10; d <= 10; d += 1) { const s = score(d); if (s > bs) { bs = s; best = d; } }
+    const c0 = best;
+    for (let d = c0 - 1; d <= c0 + 1; d += 0.2) { const s = score(d); if (s > bs) { bs = s; best = d; } }
+    return best;
+  }
+
+  function draai(mask, W, H, deg) {
+    const a = deg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+    const out = new Uint8Array(W * H);
+    const cx = W / 2, cy = H / 2;
+    for (let y2 = 0; y2 < H; y2++) {
+      const v2 = y2 - cy;
+      for (let x2 = 0; x2 < W; x2++) {
+        const u2 = x2 - cx;
+        const u = u2 * ca - v2 * sa, v = v2 * ca + u2 * sa;
+        const sx = Math.round(u + cx), sy = Math.round(v + cy);
+        if (sx >= 0 && sx < W && sy >= 0 && sy < H && mask[sy * W + sx]) out[y2 * W + x2] = 1;
+      }
+    }
+    return out;
+  }
+
+  /* 4. Tekstregels vinden met horizontale inktprofielen */
+  function regels(mask, W, H) {
+    const p = new Float64Array(H);
+    for (let y = 0; y < H; y++) { let t = 0; for (let x = 0; x < W; x++) t += mask[y * W + x]; p[y] = t; }
+    const s = new Float64Array(H);
+    for (let y = 0; y < H; y++) {
+      let t = 0, n = 0;
+      for (let k = -2; k <= 2; k++) { const yy = y + k; if (yy >= 0 && yy < H) { t += p[yy]; n++; } }
+      s[y] = t / n;
+    }
+    const ref = quantile(Array.from(s), 0.95);
+    if (!(ref > 0)) return [];
+    const thr = 0.10 * ref;
+    let runs = [];
+    let start = -1;
+    for (let y = 0; y <= H; y++) {
+      const aan = y < H && s[y] > thr;
+      if (aan && start < 0) start = y;
+      if (!aan && start >= 0) { if (y - start >= 4) runs.push({ y0: start, y1: y - 1 }); start = -1; }
+    }
+    if (!runs.length) return [];
+    const mh0 = median(runs.map(r => r.y1 - r.y0 + 1));
+    const merged = [];
+    for (const r of runs) {
+      const last = merged[merged.length - 1];
+      if (last && r.y0 - last.y1 < 0.3 * mh0) last.y1 = r.y1; else merged.push({ ...r });
+    }
+    const mh = median(merged.map(r => r.y1 - r.y0 + 1));
+    const bands = merged.filter(r => (r.y1 - r.y0 + 1) >= 0.5 * mh);
+    for (let i = 0; i < bands.length; i++) {
+      const b = bands[i];
+      const h = b.y1 - b.y0 + 1;
+      const pad = Math.round(0.25 * h);
+      const ruimteBoven = i ? (b.y0 - bands[i - 1].y1) / 2 : b.y0;
+      const ruimteOnder = i < bands.length - 1 ? (bands[i + 1].y0 - b.y1) / 2 : H - 1 - b.y1;
+      b.py0 = Math.max(0, Math.round(b.y0 - Math.min(pad, ruimteBoven)));
+      b.py1 = Math.min(H - 1, Math.round(b.y1 + Math.min(pad, ruimteOnder)));
+    }
+    return bands;
+  }
+
+  /* Robuuste rechte lijn door onderkanten van letters (descenders worden genegeerd) */
+  function robuusteLijn(px, py) {
+    let idx = px.map((_, i) => i);
+    let a = 0, b = 0;
+    for (let it = 0; it < 5; it++) {
+      let n = idx.length, sx = 0, sy = 0, sxx = 0, sxy = 0;
+      for (const i of idx) { sx += px[i]; sy += py[i]; sxx += px[i] * px[i]; sxy += px[i] * py[i]; }
+      const den = n * sxx - sx * sx;
+      b = den ? (n * sxy - sx * sy) / den : 0;
+      a = (sy - b * sx) / n;
+      const res = px.map((x, i) => py[i] - (a + b * x));
+      const cut = quantile(res, 0.7);
+      const nieuw = px.map((_, i) => i).filter(i => res[i] <= cut);
+      if (nieuw.length < 4) break;
+      idx = nieuw;
+    }
+    const resKept = idx.map(i => py[i] - (a + b * px[i]));
+    return { a, b, sd: sd(resKept) * 1.3, n: idx.length };
+  }
+
+  /* Beste helling: schuif de inkt zijwaarts tot verticale streken het scherpst op elkaar vallen */
+  function besteHelling(xs, ys, yc, breedte, hoogte) {
+    const off = Math.ceil(hoogte * 0.9) + 2;
+    const size = breedte + 2 * off + 2;
+    function hist(deg) {
+      const k = Math.tan(deg * Math.PI / 180);
+      const h = new Float64Array(size);
+      for (let i = 0; i < xs.length; i++) {
+        const ix = Math.round(xs[i] + k * (ys[i] - yc)) + off;
+        if (ix >= 0 && ix < size) h[ix]++;
+      }
+      return h;
+    }
+    function score(h) { let s = 0; for (let i = 0; i < h.length; i++) s += h[i] * h[i]; return s; }
+    let best = 0, bs = -1;
+    for (let d = -40; d <= 40; d += 2.5) { const s = score(hist(d)); if (s > bs) { bs = s; best = d; } }
+    const c0 = best;
+    for (let d = c0 - 2; d <= c0 + 2; d += 0.5) { const s = score(hist(d)); if (s > bs) { bs = s; best = d; } }
+    return { deg: best, hist: hist(best) };
+  }
+
+  /* Afstand tussen verticale streken (autocorrelatie) in eenheden van x-hoogte */
+  function streekafstand(h, xh) {
+    const n = h.length;
+    const s = new Float64Array(n);
+    for (let i = 1; i < n - 1; i++) s[i] = (h[i - 1] + 2 * h[i] + h[i + 1]) / 4;
+    let m = 0; for (let i = 0; i < n; i++) m += s[i]; m /= n;
+    let a0 = 0;
+    for (let i = 0; i < n; i++) { s[i] -= m; a0 += s[i] * s[i]; }
+    if (a0 <= 0) return null;
+    const lmin = Math.max(3, Math.round(0.25 * xh));
+    const lmax = Math.min(n - 3, Math.round(1.8 * xh));
+    if (lmax <= lmin + 2) return null;
+    const acf = new Float64Array(lmax + 2);
+    for (let L = lmin - 1; L <= lmax + 1; L++) {
+      let t = 0;
+      for (let i = 0; i + L < n; i++) t += s[i] * s[i + L];
+      acf[L] = t / a0;
+    }
+    let best = -1, bi = -1;
+    for (let L = lmin; L <= lmax; L++) if (acf[L] > best) { best = acf[L]; bi = L; }
+    if (best < 0.08) return null;
+    for (let L = lmin; L <= lmax; L++) {
+      if (acf[L] >= 0.85 * best && acf[L] >= acf[L - 1] && acf[L] >= acf[L + 1]) return L / xh;
+    }
+    return bi / xh;
+  }
+
+  /* 5. Eén regel analyseren */
+  function analyseerRegel(band, comps, mask, W) {
+    const y0 = band.py0, y1 = band.py1;
+    const cs = comps.filter(c => {
+      const cy = (c.minY + c.maxY) / 2;
+      return cy >= band.y0 && cy <= band.y1 && c.area >= 6 && (c.maxX - c.minX + c.maxY - c.minY) >= 6;
+    });
+    if (cs.length < 2) return null;
+
+    // x-hoogte uit het inktprofiel
+    const prof = new Float64Array(y1 - y0 + 1);
+    for (let y = y0; y <= y1; y++) { let t = 0; for (let x = 0; x < W; x++) t += mask[y * W + x]; prof[y - y0] = t; }
+    const sm = new Float64Array(prof.length);
+    for (let i = 0; i < prof.length; i++) {
+      let t = 0, n = 0;
+      for (let k = -1; k <= 1; k++) { const j = i + k; if (j >= 0 && j < prof.length) { t += prof[j]; n++; } }
+      sm[i] = t / n;
+    }
+    let pk = 0;
+    for (let i = 1; i < sm.length; i++) if (sm[i] > sm[pk]) pk = i;
+    const drempel = 0.45 * sm[pk];
+    let top = pk, bot = pk;
+    while (top > 0 && sm[top - 1] >= drempel) top--;
+    while (bot < sm.length - 1 && sm[bot + 1] >= drempel) bot++;
+    const xh = Math.max(4, bot - top + 1);
+
+    // eenheden (letters of woorden), stippen en accenten samenvoegen
+    cs.sort((a, b) => a.minX - b.minX);
+    const units = [];
+    for (const c of cs) {
+      const last = units[units.length - 1];
+      if (last) {
+        const ov = Math.min(last.maxX, c.maxX) - Math.max(last.minX, c.minX) + 1;
+        const wmin = Math.min(last.maxX - last.minX + 1, c.maxX - c.minX + 1);
+        if (ov >= 0.5 * wmin) {
+          last.minX = Math.min(last.minX, c.minX); last.maxX = Math.max(last.maxX, c.maxX);
+          last.minY = Math.min(last.minY, c.minY); last.maxY = Math.max(last.maxY, c.maxY);
+          last.area += c.area;
+          continue;
+        }
+      }
+      units.push({ ...c });
+    }
+    const groot = units.filter(u => (u.maxY - u.minY + 1) >= 0.4 * xh || (u.maxX - u.minX + 1) >= 0.5 * xh);
+    if (groot.length < 2) return null;
+
+    // grondlijn
+    let wobble = null, hoek = null, lijn = null;
+    const bp = groot.filter(u => (u.maxY - u.minY + 1) >= 0.5 * xh);
+    if (bp.length >= 5) {
+      const px = bp.map(u => (u.minX + u.maxX) / 2), py = bp.map(u => u.maxY);
+      lijn = robuusteLijn(px, py);
+      wobble = lijn.sd / xh;
+      hoek = Math.atan(lijn.b) * 180 / Math.PI;
+    }
+
+    // spaties
+    const gaps = [];
+    for (let i = 0; i + 1 < groot.length; i++) {
+      gaps.push(Math.max(0, groot[i + 1].minX - groot[i].maxX - 1) / xh);
+    }
+
+    // helling en streekafstand uit inktpunten
+    const minX = groot[0].minX, maxX = groot[groot.length - 1].maxX;
+    let n = 0;
+    for (let y = y0; y <= y1; y++) for (let x = minX; x <= maxX; x++) if (mask[y * W + x]) n++;
+    let slant = null, pitch = null;
+    if (n >= 300) {
+      const stap = Math.max(1, Math.ceil(n / 8000));
+      const xs = [], ys = [];
+      let c = 0;
+      for (let y = y0; y <= y1; y++) for (let x = minX; x <= maxX; x++) {
+        if (mask[y * W + x] && (c++ % stap === 0)) { xs.push(x - minX); ys.push(y); }
+      }
+      const bh = besteHelling(xs, ys, (y0 + y1) / 2, maxX - minX + 1, y1 - y0 + 1);
+      slant = bh.deg;
+      pitch = streekafstand(bh.hist, xh);
+    }
+
+    return { y0: band.y0, y1: band.y1, xh, wobble, hoek, lijn, gaps, slant, pitch, eenheden: groot.length };
+  }
+
+  /* 6. Alles samen */
+  function analyseer(gray, W, H) {
+    const mask0 = binariseer(gray, W, H);
+    let inkt = 0;
+    for (let i = 0; i < mask0.length; i++) if (mask0[i]) inkt++;
+    if (inkt < W * H * 0.0015) return { fout: 'weinig-inkt' };
+
+    const scheef = schatScheefheid(mask0, W, H);
+    const mask = Math.abs(scheef) > 0.15 ? draai(mask0, W, H, scheef) : mask0;
+    const comps = componenten(mask, W, H);
+    const bands = regels(mask, W, H);
+    if (!bands.length) return { fout: 'geen-regels', mask, scheef };
+    const lijnen = bands.map(b => analyseerRegel(b, comps, mask, W)).filter(Boolean);
+    if (!lijnen.length) return { fout: 'geen-regels', mask, scheef };
+
+    const scores = { grondlijn: null, helling: null, grootte: null, woordafstand: null, letterafstand: null };
+    const d = { regels: lijnen.length };
+
+    // grondlijn
+    const wob = lijnen.filter(l => l.wobble != null).map(l => l.wobble);
+    if (wob.length) {
+      const sW = lerp(median(wob), 0.06, 0.45, 100, 0);
+      const hoeken = lijnen.filter(l => l.hoek != null).map(l => l.hoek);
+      if (hoeken.length >= 2) {
+        const sA = lerp(sd(hoeken), 0.6, 4, 100, 25);
+        scores.grondlijn = 0.7 * sW + 0.3 * sA;
+        d.hoekSd = sd(hoeken);
+      } else scores.grondlijn = sW;
+      d.wobble = median(wob);
+    }
+
+    // helling
+    const sl = lijnen.filter(l => l.slant != null).map(l => l.slant);
+    if (sl.length) {
+      const med = median(sl);
+      const dist = med < -3 ? -3 - med : med > 18 ? med - 18 : 0;
+      let s = 100 - 3.5 * dist;
+      const sdS = sl.length >= 2 ? sd(sl) : 0;
+      if (sdS > 5) s -= Math.min(30, (sdS - 5) * 3);
+      scores.helling = clamp(s, 0, 100);
+      d.helling = med; d.hellingSd = sdS;
+    }
+
+    // lettergrootte
+    const xhs = lijnen.map(l => l.xh);
+    const xhMed = median(xhs);
+    const mm = xhMed / W * 210;
+    let sGr = mm < 2.6 ? lerp(mm, 1.2, 2.6, 0, 100) : mm <= 4.8 ? 100 : lerp(mm, 4.8, 8, 100, 70);
+    if (xhs.length >= 2) {
+      const cv = sd(xhs) / mean(xhs);
+      sGr = 0.7 * sGr + 0.3 * lerp(cv, 0.08, 0.3, 100, 40);
+      d.grootteCv = cv;
+    }
+    scores.grootte = clamp(sGr, 0, 100);
+    d.mm = mm; d.xh = xhMed;
+
+    // woordafstand
+    const alle = [].concat(...lijnen.map(l => l.gaps));
+    const woord = alle.filter(g => g >= 0.55);
+    const klein = alle.filter(g => g < 0.55);
+    d.gaten = alle.length; d.woordgaten = woord.length;
+    if (alle.length >= 8 && woord.length < 2) {
+      scores.woordafstand = 15;
+      d.woordGat = 0;
+    } else if (woord.length >= 3) {
+      const mw = median(woord);
+      const ml = klein.length ? Math.max(0.08, median(klein)) : 0.08;
+      const sMed = mw < 0.8 ? lerp(mw, 0.55, 0.8, 55, 100) : mw <= 2.2 ? 100 : lerp(mw, 2.2, 4, 100, 60);
+      const sRatio = lerp(mw / ml, 1, 3, 0, 100);
+      const cv = sd(woord) / mean(woord);
+      const sCv = lerp(cv, 0.25, 0.7, 100, 20);
+      const amb = alle.filter(g => g >= 0.35 && g < 0.7).length / alle.length;
+      scores.woordafstand = clamp(0.4 * sMed + 0.35 * sRatio + 0.25 * sCv - 40 * amb, 0, 100);
+      d.woordGat = mw; d.letterGat = ml; d.amb = amb;
+    }
+
+    // letterafstand
+    const pitches = lijnen.filter(l => l.pitch != null).map(l => l.pitch);
+    if (pitches.length) {
+      const p = median(pitches);
+      let s;
+      if (p >= 0.4 && p <= 0.85) s = 100;
+      else if (p < 0.4) s = lerp(p, 0.15, 0.4, 20, 100);
+      else s = lerp(p, 0.85, 1.6, 100, 20);
+      scores.letterafstand = clamp(s, 0, 100);
+      d.pitch = p;
+    }
+
+    const gew = { grondlijn: 0.2, helling: 0.15, grootte: 0.2, woordafstand: 0.25, letterafstand: 0.2 };
+    let t = 0, w = 0;
+    for (const k in scores) if (scores[k] != null) { scores[k] = Math.round(scores[k]); t += scores[k] * gew[k]; w += gew[k]; }
+    const totaal = w ? Math.round(t / w) : null;
+
+    return { scores, totaal, details: d, mask, scheef };
+  }
+
+  return { analyseer, binariseer };
+})();
+
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const SLEUTEL = 'hs_sessies_v1';
+const NAMEN = { grondlijn: 'Grondlijn', helling: 'Helling', grootte: 'Lettergrootte', woordafstand: 'Woordafstand', letterafstand: 'Letterafstand' };
+
+function toon(naam) {
+  for (const s of ['start', 'bezig', 'resultaat', 'fout']) $(s).hidden = (s !== naam);
+  window.scrollTo(0, 0);
+}
+function kleur(s) { return s >= 75 ? 'var(--goed)' : s >= 50 ? 'var(--let)' : 'var(--slecht)'; }
+function oordeel(t) {
+  if (t >= 85) return 'Goed leesbaar';
+  if (t >= 70) return 'Prima, met ruimte voor winst';
+  if (t >= 50) return 'Redelijk leesbaar';
+  return 'Veel winst te halen';
+}
+
+/* ---- opslag ---- */
+function laadSessies() { try { return JSON.parse(localStorage.getItem(SLEUTEL) || '[]'); } catch (e) { return []; } }
+function bewaarSessie(s) {
+  try { const a = laadSessies(); a.push(s); localStorage.setItem(SLEUTEL, JSON.stringify(a.slice(-200))); } catch (e) {}
+}
+function toonGeschiedenis() {
+  const a = laadSessies().slice(-6).reverse();
+  $('geschKaart').hidden = a.length === 0;
+  $('gesch').innerHTML = a.map(s => {
+    const d = new Date(s.t).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    return '<div class="rij"><span>' + d + '</span><b>' + s.totaal + '</b></div>';
+  }).join('');
+}
+
+/* ---- foto laden ---- */
+function laadAfbeelding(file) {
+  return new Promise((ok, nee) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); ok(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); nee(new Error('laden')); };
+    img.src = url;
+  });
+}
+function naarGrijs(img) {
+  const MAXB = 1200;
+  const nw = img.naturalWidth, nh = img.naturalHeight;
+  const sc = Math.min(1, MAXB / nw);
+  const W = Math.round(nw * sc), H = Math.round(nh * sc);
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, W, H);
+  const d = ctx.getImageData(0, 0, W, H).data;
+  const gray = new Uint8ClampedArray(W * H);
+  for (let i = 0, j = 0; i < gray.length; i++, j += 4) gray[i] = (0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2]) | 0;
+  return { gray, W, H };
+}
+
+/* ---- tips ---- */
+function kiesTip(res) {
+  const s = res.scores, d = res.details;
+  const kand = Object.keys(s).filter(k => s[k] != null).sort((a, b) => s[a] - s[b]);
+  const laagste = kand[0];
+  if (!laagste || s[laagste] >= 80) {
+    return {
+      titel: 'Mooi bezig! Houd dit niveau vast',
+      waarom: 'Al je onderdelen scoren goed. Het gaat nu om rustig blijven schrijven, ook als je haast hebt.',
+      oefening: 'Schrijf drie keer de zin “Pa’s wijze lynx bezag vroom het fikse aquaduct” in je gewone tempo. Maak morgen een nieuwe foto en kijk of de score gelijk blijft.'
+    };
+  }
+  switch (laagste) {
+    case 'grondlijn':
+      return {
+        titel: 'Houd je regel recht',
+        waarom: 'Als woorden omhoog of omlaag zakken, moet de lezer steeds zoeken waar de regel loopt. Dat kost leestijd.',
+        oefening: 'Leg een lijnenvel onder een blanco blad, of gebruik gelinieerd papier. Schrijf 2 minuten “nnnn oooo” en laat elke letter precies op de lijn staan. Schrijf langzaam en houd je pen ontspannen vast.'
+      };
+    case 'helling':
+      if (d.helling != null && d.helling < -3) return {
+        titel: 'Laat je letters niet naar achteren leunen',
+        waarom: 'Letters die naar links leunen zijn lastiger te lezen, en je hand wordt er sneller moe van.',
+        oefening: 'Teken een rij schuine streepjes (/ / / /) die allemaal precies dezelfde kant op leunen, een klein beetje naar rechts. Schrijf daarna “ilil ilil ilil” met diezelfde helling.'
+      };
+      if (d.helling != null && d.helling > 18) return {
+        titel: 'Zet je letters iets rechter',
+        waarom: 'Heel schuine letters lopen in elkaar over, zeker bij snel schrijven.',
+        oefening: 'Teken een rij rechte streepjes (| | | |). Schrijf daarna “ilil ilil ilil” en laat de letters steeds iets minder leunen dan eerst.'
+      };
+      return {
+        titel: 'Kies één helling en houd die vast',
+        waarom: 'Als de helling steeds verandert, lijken letters en woorden rommelig en lezen ze moeilijker.',
+        oefening: 'Teken een rij streepjes met steeds dezelfde lichte helling naar rechts. Schrijf daarna “ilil ilil” en controleer na elke regel of alle stokjes parallel staan.'
+      };
+    case 'grootte':
+      if (d.mm != null && d.mm < 2.6) return {
+        titel: 'Schrijf iets groter',
+        waarom: 'Kleine letters lopen sneller dicht, vooral de lusjes in e, a en o. Anderen zien dan geen verschil meer.',
+        oefening: 'Schrijf de zin “een mooie oude eik” drie keer onder elkaar, elke keer iets groter. Kies de maat waarbij je nog ontspannen schrijft en gebruik die vandaag.'
+      };
+      return {
+        titel: 'Houd je letters even groot',
+        waarom: 'Als de lettergrootte steeds wisselt, ziet het schrift er onrustig uit en lees je langzamer.',
+        oefening: 'Teken met potlood twee lichte lijnen op ongeveer 4 mm afstand. Schrijf “nnn mmm uuu” en blijf met elke kleine letter tussen de lijnen.'
+      };
+    case 'woordafstand':
+      if (d.woordGat != null && d.woordGat > 2.2) return {
+        titel: 'Maak de ruimte tussen woorden gelijk',
+        waarom: 'Gaten die steeds van maat wisselen laten de zin uit elkaar vallen.',
+        oefening: 'Schrijf “de kat zit op de mat” vijf keer. Laat tussen alle woorden precies de breedte van één kleine “o” vrij.'
+      };
+      return {
+        titel: 'Laat meer ruimte tussen woorden',
+        waarom: 'Staan woorden te dicht bij elkaar, dan ziet de lezer niet waar een woord stopt. De ruimte hoort ongeveer één kleine “o” breed te zijn.',
+        oefening: 'Schrijf “de kat zit op de mat” vijf keer. Zet bij de eerste keer een stipje met potlood na elk woord en laat precies een “o” ruimte vrij. Doe de volgende keren zonder stipjes.'
+      };
+    case 'letterafstand':
+      if (d.pitch != null && d.pitch > 0.85) return {
+        titel: 'Breng je letters iets dichter bij elkaar',
+        waarom: 'Als letters ver uit elkaar staan, vallen woorden uit elkaar en lijkt de ruimte tussen woorden kleiner.',
+        oefening: 'Schrijf “nnn uuu mmm” zo dat de ruimte tussen twee letters even groot is als de ruimte binnen een letter.'
+      };
+      return {
+        titel: 'Geef je letters wat meer lucht',
+        waarom: 'Letters die tegen elkaar aan zitten, worden lastig uit elkaar te halen. Dan lees je “nn” als “m”.',
+        oefening: 'Schrijf “nnn uuu mmm” zo dat de ruimte tussen twee letters even groot is als de ruimte binnen een letter. Doe het 2 minuten, langzaam.'
+      };
+  }
+}
+
+/* ---- resultaat tonen ---- */
+function toonResultaat(res) {
+  $('totaal').textContent = res.totaal;
+  const ring = $('ring');
+  ring.style.setProperty('--p', res.totaal);
+  ring.style.setProperty('--kleur', kleur(res.totaal));
+  $('oordeel').textContent = oordeel(res.totaal);
+
+  const redenen = {
+    grondlijn: 'te weinig letters om te meten',
+    woordafstand: 'te weinig woorden op de foto',
+    letterafstand: 'niet te meten',
+    helling: 'te weinig schrift',
+    grootte: 'niet te meten'
+  };
+  $('balken').innerHTML = Object.keys(NAMEN).map(k => {
+    const v = res.scores[k];
+    if (v == null) return '<div class="balk leeg"><span>' + NAMEN[k] + '</span><span class="noot">' + redenen[k] + '</span><b>–</b></div>';
+    return '<div class="balk"><span>' + NAMEN[k] + '</span><div class="sp"><i style="width:' + v + '%;background:' + kleur(v) + '"></i></div><b>' + v + '</b></div>';
+  }).join('');
+
+  const t = kiesTip(res);
+  $('tipTitel').textContent = t.titel;
+  $('tipWaarom').textContent = t.waarom;
+  $('tipOefening').textContent = t.oefening;
+
+  // masker tekenen
+  const c = $('cMasker');
+  const W = res.W, H = res.H;
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  const im = ctx.createImageData(W, H);
+  for (let i = 0, j = 0; i < res.mask.length; i++, j += 4) {
+    const v = res.mask[i] ? 25 : 255;
+    im.data[j] = v; im.data[j + 1] = v; im.data[j + 2] = v; im.data[j + 3] = 255;
+  }
+  ctx.putImageData(im, 0, 0);
+  $('zagTekst').textContent = 'Zwart is wat de app als inkt ziet. Ik vond ' + res.details.regels +
+    (res.details.regels === 1 ? ' regel' : ' regels') + (Math.abs(res.scheef) > 0.4 ? ' en heb de foto ' + Math.abs(res.scheef).toFixed(1).replace('.', ',') + '° rechtgezet.' : '.') +
+    ' Staat er veel zwart dat geen schrift is (lijnen, schaduw)? Dan klopt de score minder goed.';
+
+  toon('resultaat');
+}
+
+function toonFout(titel, tekst) {
+  $('foutTitel').textContent = titel;
+  $('foutTekst').textContent = tekst;
+  toon('fout');
+}
+
+/* ---- hoofdstroom ---- */
+async function verwerk(file) {
+  toon('bezig');
+  try {
+    const img = await laadAfbeelding(file);
+    const { gray, W, H } = naarGrijs(img);
+    await new Promise(r => setTimeout(r, 60));
+    const res = HS.analyseer(gray, W, H);
+    if (res.fout === 'weinig-inkt') {
+      return toonFout('Ik zie bijna geen schrift', 'Schrijf met een donkere pen op wit papier, houd de camera recht boven het papier en laat het papier de hele breedte van de foto vullen.');
+    }
+    if (res.fout || res.totaal == null) {
+      return toonFout('Ik kon de regels niet goed vinden', 'Schrijf minstens 3 regels met wat ruimte ertussen, liefst op blanco papier. Zorg dat de regels niet in elkaar overlopen.');
+    }
+    res.W = W; res.H = H;
+    bewaarSessie({ t: Date.now(), totaal: res.totaal, scores: res.scores });
+    toonResultaat(res);
+    toonGeschiedenis();
+  } catch (e) {
+    toonFout('Dat lukte niet', 'De foto kon niet worden gelezen. Probeer een nieuwe foto of kies een andere uit je bibliotheek.');
+  }
+}
+
+$('btnCamera').onclick = () => $('fileCam').click();
+$('btnKies').onclick = () => $('fileKies').click();
+$('btnOpnieuw').onclick = () => { toon('start'); toonGeschiedenis(); };
+$('btnTerug').onclick = () => toon('start');
+$('btnWis').onclick = () => {
+  if (confirm('Alle opgeslagen sessies wissen?')) { try { localStorage.removeItem(SLEUTEL); } catch (e) {} toonGeschiedenis(); }
+};
+for (const id of ['fileCam', 'fileKies']) {
+  $(id).addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (f) verwerk(f);
+  });
+}
+toonGeschiedenis();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+</script>
+</body>
+</html>
